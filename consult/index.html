@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0E1B33">
+<meta name="description" content="인카금융서비스 소속 보험전문가 우재균 - 내 보험, 지금 그대로 괜찮을까? 30초 무료 보장·보험료 점검 신청">
+<title>보장·보험료 점검 신청 | 비전 보험상담 우재균</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1B33'/%3E%3Cpath d='M32 15l13 5v11c0 9-5.6 15.2-13 18-7.4-2.8-13-9-13-18V20l13-5z' fill='none' stroke='%23C39B5B' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M25.5 32.5l4.6 4.6 9-9.6' fill='none' stroke='%23C39B5B' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0E1B33;
+    --navy-2:#16264A;
+    --navy-3:#1F3563;
+    --gold:#C39B5B;
+    --gold-deep:#A9814A;
+    --gold-soft:#F4ECDE;
+    --ink:#16203A;
+    --ink-2:#4A5570;
+    --line:#E3E7EF;
+    --bg:#FFFFFF;
+    --bg-soft:#F6F7FA;
+    --ok:#1C7A57;
+    --err:#C2433B;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo,"Malgun Gothic",sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-0.01em;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:560px;margin:0 auto}
+
+  /* ── 상단 바 ── */
+  .topbar{
+    background:var(--navy);color:#fff;
+    padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;letter-spacing:-0.02em}
+  .brand svg{width:20px;height:20px;flex:none}
+  .topbar .org{font-size:11.5px;color:#B9C2D6;font-weight:500;letter-spacing:0}
+  .topbar .org b{color:#E3CB9F;font-weight:600}
+
+  /* ── 히어로 ── */
+  .hero{
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(195,155,91,.20) 0%, rgba(195,155,91,0) 58%),
+      linear-gradient(180deg,#0E1B33 0%,#16264A 100%);
+    color:#fff;padding:34px 20px 38px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid rgba(195,155,91,.55);color:#E3CB9F;
+    font-size:11.5px;font-weight:600;letter-spacing:.02em;
+    padding:5px 11px;border-radius:999px;margin-bottom:16px;
+  }
+  .hero h1{
+    margin:0 0 10px;font-size:27px;line-height:1.34;font-weight:800;letter-spacing:-0.035em;
+  }
+  .hero h1 .gold{color:#E3CB9F}
+  .hero .sub{
+    margin:0;font-size:15px;line-height:1.62;color:#C8D0E0;font-weight:500;
+  }
+  .hero .sub b{color:#fff;font-weight:700}
+  .checks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:9px}
+  .checks li{
+    display:flex;gap:9px;align-items:flex-start;font-size:14px;color:#DEE4EF;line-height:1.5;
+  }
+  .checks .tick{
+    flex:none;width:17px;height:17px;border-radius:50%;
+    background:rgba(195,155,91,.18);border:1px solid rgba(195,155,91,.7);
+    display:grid;place-items:center;margin-top:2px;
+  }
+  .checks .tick svg{width:9px;height:9px}
+
+  /* ── 신청 폼 카드 ── */
+  .formwrap{padding:0 16px;margin-top:-20px;position:relative;z-index:2}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 14px 34px -18px rgba(14,27,51,.28),0 2px 6px rgba(14,27,51,.05);
+    padding:24px 18px 22px;
+  }
+  .card h2{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-0.03em;color:var(--navy)}
+  .card .hint{margin:0 0 20px;font-size:13px;color:var(--ink-2);line-height:1.55}
+
+  .field{margin-bottom:20px}
+  .label{
+    display:flex;align-items:center;gap:5px;margin-bottom:8px;
+    font-size:13.5px;font-weight:700;color:var(--navy);letter-spacing:-0.01em;
+  }
+  .label .req{color:var(--gold-deep);font-size:12px;font-weight:700}
+  .label .opt{
+    color:#8A93A8;font-size:11.5px;font-weight:600;border:1px solid var(--line);
+    border-radius:5px;padding:1px 5px;letter-spacing:0;
+  }
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--ink-2);
+    font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-0.01em;
+    padding:9px 13px;border-radius:11px;cursor:pointer;transition:border-color .15s,background .15s,color .15s;
+    min-height:40px;display:inline-flex;align-items:center;gap:5px;
+  }
+  .chip:active{transform:scale(.985)}
+  .chip[aria-pressed="true"]{
+    border-color:var(--navy);background:var(--navy);color:#fff;
+  }
+  .chip[aria-pressed="true"]::after{
+    content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);
+  }
+
+  .input,textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:11px;background:#fff;
+    font-family:inherit;font-size:16px;color:var(--ink);
+    padding:13px 14px;min-height:48px;letter-spacing:-0.01em;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .input::placeholder,textarea::placeholder{color:#A7AFC0;font-weight:400;letter-spacing:-0.01em}
+  .input:focus,textarea:focus{
+    outline:none;border-color:var(--navy-3);
+    box-shadow:0 0 0 3px rgba(31,53,99,.10);
+  }
+  textarea{min-height:92px;resize:vertical;line-height:1.6;padding:12px 14px}
+  .selwrap{position:relative}
+  select.input{
+    appearance:none;-webkit-appearance:none;cursor:pointer;
+    padding-right:42px;background:#fff;
+    background-image:linear-gradient(45deg,transparent 50%,#8A93A8 50%),linear-gradient(135deg,#8A93A8 50%,transparent 50%);
+    background-position:calc(100% - 19px) 22px,calc(100% - 14px) 22px;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  }
+  select.input.empty{color:#A7AFC0;font-weight:400}
+  select.input:not(.empty){color:var(--ink);font-weight:600}
+  .input.bad,textarea.bad{border-color:var(--err);box-shadow:0 0 0 3px rgba(194,67,59,.09)}
+  .err{display:none;margin-top:6px;font-size:12.5px;color:var(--err);font-weight:600}
+  .err.on{display:block}
+
+  .consent{
+    display:flex;gap:10px;align-items:flex-start;
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:13px 13px;
+    margin-bottom:18px;
+  }
+  .consent input{
+    appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border:1.5px solid #B9C1D0;
+    border-radius:6px;background:#fff;cursor:pointer;position:relative;transition:.15s;
+  }
+  .consent input:checked{background:var(--navy);border-color:var(--navy)}
+  .consent input:checked::after{
+    content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg);
+  }
+  .consent input.bad{border-color:var(--err);box-shadow:0 0 0 3px rgba(194,67,59,.10)}
+  .consent label{font-size:12.5px;line-height:1.62;color:var(--ink-2);letter-spacing:-0.01em}
+  .consent label b{color:var(--navy);font-weight:700}
+  .consent .policy{margin-top:4px;display:inline-block;color:var(--gold-deep);font-weight:700;border-bottom:1px solid rgba(169,129,74,.4);padding-bottom:1px}
+
+  .submit{
+    width:100%;min-height:54px;border:none;border-radius:13px;
+    background:linear-gradient(180deg,#16264A 0%,#0E1B33 100%);
+    color:#fff;font-family:inherit;font-size:16.5px;font-weight:800;letter-spacing:-0.02em;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 10px 22px -12px rgba(14,27,51,.75);
+    transition:transform .12s,opacity .15s;
+  }
+  .submit:active{transform:translateY(1px)}
+  .submit[disabled]{opacity:.62;cursor:progress}
+  .submit .spin{
+    width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;
+    border-radius:50%;animation:sp .7s linear infinite;display:none;
+  }
+  .submit.loading .spin{display:block}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .after-submit{
+    margin:12px 0 0;text-align:center;font-size:12px;color:#8A93A8;line-height:1.6;
+  }
+  .formmsg{
+    display:none;margin-top:14px;border-radius:11px;padding:12px 13px;font-size:13px;line-height:1.6;font-weight:600;
+  }
+  .formmsg.on{display:block}
+  .formmsg.error{background:#FDF0EF;border:1px solid #F3CFCB;color:var(--err)}
+  .formmsg.info{background:var(--gold-soft);border:1px solid #E7D6B6;color:#7A5C2E}
+
+  /* ── 완료 화면 ── */
+  .done{display:none;text-align:center;padding:14px 4px 6px}
+  .done.on{display:block}
+  .done .circle{
+    width:56px;height:56px;border-radius:50%;background:var(--gold-soft);
+    border:1.5px solid #E7D6B6;display:grid;place-items:center;margin:0 auto 16px;
+  }
+  .done .circle svg{width:26px;height:26px}
+  .done h3{margin:0 0 8px;font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-0.03em}
+  .done p{margin:0 0 6px;font-size:14px;color:var(--ink-2);line-height:1.66}
+  .done p b{color:var(--navy);font-weight:700}
+  .done .again{margin-top:16px;background:none;border:none;font-family:inherit;font-size:13px;color:#8A93A8;text-decoration:underline;cursor:pointer;padding:8px}
+
+  /* ── 프로필 ── */
+  .section{padding:34px 20px 0}
+  .section h3{
+    margin:0 0 14px;font-size:15.5px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section h3::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--gold)}
+  .profile{
+    display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;
+  }
+  .avatar{
+    flex:none;width:56px;height:56px;border-radius:50%;
+    background:linear-gradient(180deg,#16264A,#0E1B33);color:#E3CB9F;
+    display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:-0.02em;
+    border:1.5px solid rgba(195,155,91,.5);
+  }
+  .profile .who{min-width:0}
+  .profile .name{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;line-height:1.3}
+  .profile .name span{font-size:12px;font-weight:700;color:var(--gold-deep);margin-left:5px;letter-spacing:0}
+  .profile .meta{margin-top:3px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+  .profile-note{
+    margin:12px 0 0;font-size:13px;color:var(--ink-2);line-height:1.7;
+    background:var(--bg-soft);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;
+  }
+
+  /* ── 진행 순서 ── */
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .steps li{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+  .steps .num{
+    flex:none;width:22px;height:22px;border-radius:7px;background:var(--gold-soft);color:var(--gold-deep);
+    display:grid;place-items:center;font-size:11.5px;font-weight:800;margin-top:1px;
+  }
+  .steps b{color:var(--navy);font-weight:700}
+
+  /* ── 안내사항 ── */
+  .notice{margin:34px 20px 0;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;background:#fff}
+  .notice h4{margin:0 0 9px;font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:0}
+  .notice ul{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
+  .notice li{
+    position:relative;padding-left:10px;font-size:11.8px;line-height:1.65;color:#7B8497;letter-spacing:-0.01em;
+  }
+  .notice li::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;border-radius:50%;background:#C3CAD8}
+
+  /* ── 푸터 ── */
+  footer{margin-top:26px;background:var(--navy);color:#AEB8CC;padding:22px 20px 30px;font-size:11.5px;line-height:1.75}
+  footer .f-brand{color:#fff;font-weight:700;font-size:13px;margin-bottom:6px;letter-spacing:-0.02em}
+  footer .f-brand span{color:#E3CB9F;font-weight:600;font-size:11px;margin-left:6px}
+  footer p{margin:0}
+  footer .sep{height:1px;background:rgba(255,255,255,.12);margin:14px 0}
+  footer a{color:#D7DEEB;border-bottom:1px solid rgba(215,222,235,.3);padding-bottom:1px}
+  footer .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11.5px}
+  footer .links a{color:#E3CB9F;border-bottom-color:rgba(227,203,159,.35)}
+
+  /* ── 하단 고정 CTA ── */
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    transform:translateY(120%);transition:transform .25s ease;
+    display:flex;gap:10px;align-items:center;
+  }
+  .sticky.on{transform:translateY(0)}
+  .sticky .txt{flex:1;font-size:11.5px;line-height:1.45;color:var(--ink-2);font-weight:600}
+  .sticky .txt b{display:block;color:var(--navy);font-size:12.5px;font-weight:800;letter-spacing:-0.02em}
+  .sticky button{
+    flex:none;border:none;border-radius:11px;background:var(--navy);color:#fff;
+    font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-0.02em;
+    padding:12px 18px;min-height:46px;cursor:pointer;
+  }
+  @media (min-width:561px){
+    .hero h1{font-size:30px}
+    .sticky{display:none}
+  }
+  @media (max-width:359px){
+    .hero h1{font-size:24px}
+    .chip{font-size:13px;padding:8px 11px}
+    .card{padding:20px 15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 13l15 6v12c0 10.5-6.5 17.6-15 21-8.5-3.4-15-10.5-15-21V19l15-6z" fill="none" stroke="#C39B5B" stroke-width="4" stroke-linejoin="round"/><path d="M24 33.5l5.6 5.6 10.6-11.4" fill="none" stroke="#C39B5B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    비전 보험상담
+  </div>
+  <div class="org"><b>인카금융서비스</b> 보험전문가</div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z" fill="#E3CB9F"/></svg>
+      보험설계사 우재균 · 5년 차 상담
+    </div>
+    <h1>내 보험, 지금 그대로<br><span class="gold">괜찮을까?</span></h1>
+    <p class="sub">30초 무료 <b>보장·보험료 점검</b> 신청<br>가입한 보험을 하나씩 확인해 드립니다.</p>
+    <ul class="checks">
+      <li><span class="tick"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.3l2.9 2.9 5.9-6.4" fill="none" stroke="#E3CB9F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>지금 가입한 보장이 실제로 필요한지</li>
+      <li><span class="tick"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.3l2.9 2.9 5.9-6.4" fill="none" stroke="#E3CB9F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>중복되거나 비어 있는 보장이 있는지</li>
+      <li><span class="tick"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.3l2.9 2.9 5.9-6.4" fill="none" stroke="#E3CB9F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>지금 내는 보험료가 내 상황에 맞는지</li>
+    </ul>
+  </header>
+
+  <!-- 신청 폼 -->
+  <div class="formwrap" id="apply">
+    <div class="card">
+      <form id="funnelForm" novalidate>
+        <h2>상담 신청</h2>
+        <p class="hint">아래 내용만 남겨주시면 확인 후 순서대로 연락드립니다.</p>
+
+        <div class="field">
+          <div class="label">관심 분야 <span class="opt">복수 선택 가능</span></div>
+          <div class="chips" id="chips" role="group" aria-label="관심 분야">
+            <button type="button" class="chip" data-v="화재보험" aria-pressed="false">화재보험</button>
+            <button type="button" class="chip" data-v="간병인보험" aria-pressed="false">간병인보험</button>
+            <button type="button" class="chip" data-v="운전자보험" aria-pressed="false">운전자보험</button>
+            <button type="button" class="chip" data-v="보험료 절감" aria-pressed="false">보험료 절감</button>
+            <button type="button" class="chip" data-v="기타 상담" aria-pressed="false">기타 상담</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="name">성함 <span class="req">필수</span></label>
+          <input class="input" id="name" name="name" type="text" inputmode="text" autocomplete="name" placeholder="예) 홍길동" maxlength="20">
+          <div class="err" id="err-name">성함을 입력해 주세요.</div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="phone">연락처 <span class="req">필수</span></label>
+          <input class="input" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
+          <div class="err" id="err-phone">연락처를 010-0000-0000 형식으로 입력해 주세요.</div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="region">거주 지역 <span class="req">필수</span></label>
+          <div class="selwrap">
+            <select class="input empty" id="region" name="region">
+              <option value="" selected disabled>선택해 주세요</option>
+              <option value="경기 남부(화성·수원·용인·오산 등)">경기 남부 (화성·수원·용인·오산 등)</option>
+              <option value="경기 북부">경기 북부</option>
+              <option value="서울">서울</option>
+              <option value="인천">인천</option>
+              <option value="기타 지역">기타 지역</option>
+            </select>
+          </div>
+          <div class="err" id="err-region">거주 지역을 선택해 주세요.</div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="memo">궁금한 내용 / 연락 편한 시간대 <span class="opt">선택</span></label>
+          <textarea id="memo" name="memo" maxlength="500" placeholder="예) 실비보험 갱신 관련해서 궁금합니다. 평일 저녁 7시 이후 통화 가능합니다."></textarea>
+        </div>
+
+        <div class="consent">
+          <input type="checkbox" id="agree" name="agree">
+          <label for="agree">
+            <b>[필수]</b> 개인정보 수집·이용에 동의합니다.<br>
+            수집 항목 : 이름, 연락처, 상담 내용 / 이용 목적 : 보험 보장·보험료 상담 및 안내 /
+            보유 기간 : 상담 목적 달성 후 1년 또는 <b>동의 철회 시 즉시 파기</b><br>
+            <a class="policy" href="https://jeagyun98-cyber.github.io/insurance-privacy/" target="_blank" rel="noopener">개인정보처리방침 전문 보기</a>
+          </label>
+        </div>
+
+        <button class="submit" id="submitBtn" type="submit">
+          <span class="spin" aria-hidden="true"></span>
+          <span class="label-txt">30초 무료 점검 신청하기</span>
+        </button>
+        <p class="after-submit">신청은 무료이며, 가입을 권유하지 않습니다.</p>
+        <div class="formmsg" id="formMsg" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="done" id="doneBox" role="status" aria-live="polite">
+        <div class="circle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.8l5.2 5.2L20 6.6" fill="none" stroke="#A9814A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>신청이 접수되었습니다</h3>
+        <p>남겨주신 연락처로 확인 후 연락드리겠습니다.</p>
+        <p>급하시면 카카오톡 오픈채팅으로<br>바로 문의하실 수 있습니다.</p>
+        <a class="kakao-btn" href="https://open.kakao.com/o/sQliRM0i" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;background:#F4ECDE;border:1.5px solid #E7D6B6;color:#7A5C2E;font-weight:800;font-size:15px;margin-top:16px;letter-spacing:-0.02em">카카오톡 오픈채팅 열기</a>
+        <button class="again" type="button" id="againBtn">추가로 신청하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상담자 -->
+  <section class="section">
+    <h3>상담해 드리는 사람</h3>
+    <div class="profile">
+      <div class="avatar" aria-hidden="true">우</div>
+      <div class="who">
+        <div class="name">우재균 <span>보험전문가</span></div>
+        <div class="meta">인카금융서비스 소속 보험설계사<br>손해보험·생명보험 보장 상담</div>
+      </div>
+    </div>
+    <p class="profile-note">
+      가입한 보험을 <b>유지할 보장 · 바꿀 보장 · 추가할 보장</b>으로 나눠서 확인합니다.
+      보험료만 낮추는 상담이 아니라, 지금 상황에 필요한 보장이 남아 있는지를 먼저 봅니다.
+    </p>
+  </section>
+
+  <!-- 진행 순서 -->
+  <section class="section">
+    <h3>이렇게 진행됩니다</h3>
+    <ul class="steps">
+      <li><span class="num">1</span><div><b>신청서 작성</b> — 이름과 연락처, 관심 분야만 남겨주세요.</div></li>
+      <li><span class="num">2</span><div><b>연락 및 확인</b> — 남겨주신 번호로 연락해 가입 보험과 궁금한 점을 확인합니다.</div></li>
+      <li><span class="num">3</span><div><b>보장 정리 안내</b> — 확인된 내용을 표로 정리해 설명드립니다. 가입 여부는 상담 후 직접 결정하시면 됩니다.</div></li>
+    </ul>
+  </section>
+
+  <!-- 안내사항 -->
+  <div class="notice">
+    <h4>꼭 확인해 주세요</h4>
+    <ul>
+      <li>본 페이지는 보험 상품의 가입 권유·광고가 아닌 상담 신청 접수 페이지입니다.</li>
+      <li>보장 내용과 보험료는 가입한 상품·약관·가입 시점에 따라 달라질 수 있으며, 점검 결과가 보험금 지급이나 보험료 인하를 보장하지 않습니다.</li>
+      <li>수집한 개인정보는 보험 상담 목적으로만 사용하고, 그 외 목적으로 제공·판매하지 않습니다.</li>
+      <li>신청은 언제든지 철회할 수 있으며, 철회 시 수집된 정보는 즉시 파기합니다.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <div class="f-brand">비전 보험상담 <span>@vision_jgyun</span></div>
+    <p>인카금융서비스㈜ (협회 등록번호 2007121497)</p>
+    <p>보험설계사 우재균 (설계사 등록번호 202410200004363)</p>
+    <p>경기도 용인시 기흥구 영덕동 986-10 3층 301호</p>
+    <div class="sep"></div>
+    <div class="links">
+      <a href="https://open.kakao.com/o/sQliRM0i" target="_blank" rel="noopener">카카오톡 오픈채팅 상담</a>
+      <a href="https://www.instagram.com/vision_jgyun/" target="_blank" rel="noopener">인스타그램 @vision_jgyun</a>
+      <a href="https://jeagyun98-cyber.github.io/insurance-privacy/" target="_blank" rel="noopener">개인정보처리방침</a>
+    </div>
+    <div class="sep"></div>
+    <p>© 2026 우재균. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- 하단 고정 CTA (모바일) -->
+<div class="sticky" id="sticky">
+  <div class="txt"><b>보장·보험료 점검 신청</b>30초면 끝납니다 · 무료</div>
+  <button type="button" id="stickyBtn">신청하기</button>
+</div>
+
+<script>
+/* ============================================================
+   설정 : Apps Script 웹앱 배포 후 URL을 아래 따옴표 안에 넣으면 끝.
+   예) const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycb.../exec";
+   ============================================================ */
+const APPS_SCRIPT_URL = "";
+
+(function () {
+  "use strict";
+
+  const form      = document.getElementById("funnelForm");
+  const chipsBox  = document.getElementById("chips");
+  const nameEl    = document.getElementById("name");
+  const phoneEl   = document.getElementById("phone");
+  const memoEl    = document.getElementById("memo");
+  const regionEl  = document.getElementById("region");
+  const agreeEl   = document.getElementById("agree");
+  const submitBtn = document.getElementById("submitBtn");
+  const doneBox   = document.getElementById("doneBox");
+  const msgBox    = document.getElementById("formMsg");
+  const sticky    = document.getElementById("sticky");
+  const formTarget = document.getElementById("apply");
+
+  const selected = new Set();
+
+  /* ── 관심 분야 다중 선택 ── */
+  chipsBox.addEventListener("click", function (e) {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    const v = btn.dataset.v;
+    if (selected.has(v)) { selected.delete(v); btn.setAttribute("aria-pressed", "false"); }
+    else { selected.add(v); btn.setAttribute("aria-pressed", "true"); }
+  });
+
+  /* ── 연락처 자동 하이픈 ── */
+  function formatPhone(raw) {
+    let d = String(raw || "").replace(/\D/g, "");
+    if (d.startsWith("82")) d = "0" + d.slice(2);
+    d = d.slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.startsWith("02")) {
+      if (d.length <= 6) return d.slice(0, 2) + "-" + d.slice(2);
+      if (d.length <= 9) return d.slice(0, 2) + "-" + d.slice(2, 5) + "-" + d.slice(5);
+      return d.slice(0, 2) + "-" + d.slice(2, 6) + "-" + d.slice(6, 10);
+    }
+    if (d.length <= 7) return d.slice(0, 3) + "-" + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7, 11);
+  }
+  phoneEl.addEventListener("input", function () {
+    const pos = this.selectionStart;
+    const before = this.value.length;
+    this.value = formatPhone(this.value);
+    if (pos === before) this.setSelectionRange(this.value.length, this.value.length);
+    this.classList.remove("bad");
+    document.getElementById("err-phone").classList.remove("on");
+  });
+
+  regionEl.addEventListener("change", function () {
+    this.classList.toggle("empty", !this.value);
+    this.classList.remove("bad");
+    document.getElementById("err-region").classList.remove("on");
+  });
+
+  function isPhone(v) {
+    const d = String(v || "").replace(/\D/g, "");
+    return /^(01[016789])\d{7,8}$/.test(d) || /^02\d{7,8}$/.test(d) || /^0[3-6][1-5]\d{7,8}$/.test(d);
+  }
+
+  /* ── 검증 ── */
+  function validate() {
+    let ok = true;
+    if (!nameEl.value.trim()) {
+      nameEl.classList.add("bad");
+      document.getElementById("err-name").classList.add("on");
+      ok = false;
+    } else { nameEl.classList.remove("bad"); document.getElementById("err-name").classList.remove("on"); }
+
+    if (!isPhone(phoneEl.value)) {
+      phoneEl.classList.add("bad");
+      document.getElementById("err-phone").classList.add("on");
+      ok = false;
+    } else { phoneEl.classList.remove("bad"); document.getElementById("err-phone").classList.remove("on"); }
+
+    if (!regionEl.value) {
+      regionEl.classList.add("bad");
+      document.getElementById("err-region").classList.add("on");
+      ok = false;
+    } else { regionEl.classList.remove("bad"); document.getElementById("err-region").classList.remove("on"); }
+
+    if (!agreeEl.checked) {
+      agreeEl.classList.add("bad");
+      showMsg("error", "개인정보 수집·이용 동의에 체크해 주세요.");
+      ok = false;
+    } else {
+      agreeEl.classList.remove("bad");
+    }
+    return ok;
+  }
+
+  function showMsg(type, text) {
+    msgBox.className = "formmsg on " + type;
+    msgBox.textContent = text;
+  }
+  function hideMsg() { msgBox.className = "formmsg"; msgBox.textContent = ""; }
+
+  /* ── 전송 ── */
+  function buildPayload() {
+    return {
+      name: nameEl.value.trim(),
+      phone: phoneEl.value.trim(),
+      region: regionEl.value || "",
+      interest: Array.from(selected).join(", "),
+      memo: memoEl.value.trim(),
+      agree: agreeEl.checked ? "Y" : "N",
+      page: "instagram-funnel",
+      ref: document.referrer || "",
+      ua: navigator.userAgent,
+      sentAt: new Date().toISOString()
+    };
+  }
+
+  // 1차: fetch (preflight 없는 요청 → Apps Script CORS 문제 회피)
+  function sendByFetch(payload) {
+    return fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      redirect: "follow"
+    }).then(function (res) {
+      if (res.type === "opaque") return true;
+      if (!res.ok) throw new Error("http_" + res.status);
+      return res.text().then(function (t) {
+        try {
+          const j = JSON.parse(t);
+          if (j && j.ok === false) throw new Error(j.error || "save_failed");
+        } catch (err) {
+          if (err && err.message && err.message !== "save_failed" && /save_failed/.test(err.message)) throw err;
+        }
+        return true;
+      });
+    });
+  }
+
+  // 2차: iframe 폼 전송 (CORS 완전 차단 환경 대비)
+  function sendByIframe(payload) {
+    return new Promise(function (resolve) {
+      const id = "sink_" + Date.now();
+      const iframe = document.createElement("iframe");
+      iframe.name = id; iframe.id = id;
+      iframe.style.cssText = "position:absolute;width:0;height:0;border:0;left:-9999px";
+      document.body.appendChild(iframe);
+
+      const f = document.createElement("form");
+      f.method = "POST"; f.action = APPS_SCRIPT_URL; f.target = id;
+      f.style.display = "none";
+      const i = document.createElement("input");
+      i.type = "hidden"; i.name = "payload"; i.value = JSON.stringify(payload);
+      f.appendChild(i); document.body.appendChild(f);
+      f.submit();
+      setTimeout(function () {
+        f.remove();
+        resolve(true);
+      }, 1800);
+    });
+  }
+
+  function send(payload) {
+    if (!APPS_SCRIPT_URL) return Promise.reject(new Error("not_configured"));
+    return sendByFetch(payload).catch(function () {
+      return sendByIframe(payload);
+    });
+  }
+
+  /* ── 제출 ── */
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    hideMsg();
+    if (!validate()) {
+      const bad = form.querySelector(".bad");
+      if (bad) bad.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    if (!APPS_SCRIPT_URL) {
+      showMsg("info", "지금은 온라인 접수가 잠시 어렵습니다. 아래 카카오톡 오픈채팅으로 문의해 주세요.");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.classList.add("loading");
+
+    send(buildPayload())
+      .then(function () {
+        form.style.display = "none";
+        doneBox.classList.add("on");
+        if (sticky) sticky.classList.remove("on");
+        window.scrollTo({ top: formTarget.offsetTop - 12, behavior: "smooth" });
+        try {
+          if (typeof gtag === "function") gtag("event", "funnel_submit");
+        } catch (err) {}
+      })
+      .catch(function (err) {
+        showMsg("error", "전송이 되지 않았습니다. 잠시 후 다시 시도하시거나 카카오톡 오픈채팅으로 문의해 주세요.");
+        if (window.console) console.warn("[funnel] submit failed:", err && err.message);
+      })
+      .then(function () {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("loading");
+      });
+  });
+
+  /* ── 다시 작성 ── */
+  document.getElementById("againBtn").addEventListener("click", function () {
+    form.reset();
+    selected.clear();
+    chipsBox.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+    regionEl.classList.add("empty");
+    form.style.display = "";
+    doneBox.classList.remove("on");
+    window.scrollTo({ top: formTarget.offsetTop - 12, behavior: "smooth" });
+  });
+
+  /* ── 하단 고정 CTA ── */
+  if ("IntersectionObserver" in window && sticky) {
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        // 폼이 화면에서 벗어났을 때만 고정 바 노출
+        sticky.classList.toggle("on", !en.isIntersecting && window.scrollY > 240);
+      });
+    }, { threshold: 0.15 });
+    io.observe(formTarget);
+  }
+  document.getElementById("stickyBtn").addEventListener("click", function () {
+    window.scrollTo({ top: formTarget.offsetTop - 12, behavior: "smooth" });
+    setTimeout(function () { nameEl.focus({ preventScroll: true }); }, 420);
+  });
+
+  /* ── ?url= 로 임시 엔드포인트 테스트 지원 (운영에는 영향 없음) ── */
+  (function () {
+    const q = new URLSearchParams(location.search);
+    if (q.get("url")) { try { window.__TEST_ENDPOINT = q.get("url"); } catch (e) {} }
+  })();
+
+  // 실수로 다른 화면에서 엔터 눌러 제출되는 것 방지
+  form.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.tagName === "INPUT") {
+      e.preventDefault();
+      if (e.target === nameEl) phoneEl.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
