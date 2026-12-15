@@ -97,8 +97,7 @@ function doPost(e) {
       return json_({ ok: true, duplicate: true, message: '이미 접수된 신청입니다.' });
     }
 
-    var note = data.page ? '인스타 퍼널' : '인스타 퍼널';
-    sheet.appendRow([stamp, name, phone, region, interest, memo, '신청', note]);
+    sheet.appendRow([stamp, name, phone, region, interest, memo, '신청', '인스타 퍼널']);
 
     // 데이터 행 서식: 날짜열 가운데, 줄바꿈 허용
     var row = sheet.getLastRow();
