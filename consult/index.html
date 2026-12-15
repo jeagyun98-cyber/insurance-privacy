@@ -691,12 +691,6 @@ const APPS_SCRIPT_URL = "";
     setTimeout(function () { nameEl.focus({ preventScroll: true }); }, 420);
   });
 
-  /* ── ?url= 로 임시 엔드포인트 테스트 지원 (운영에는 영향 없음) ── */
-  (function () {
-    const q = new URLSearchParams(location.search);
-    if (q.get("url")) { try { window.__TEST_ENDPOINT = q.get("url"); } catch (e) {} }
-  })();
-
   // 실수로 다른 화면에서 엔터 눌러 제출되는 것 방지
   form.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && e.target.tagName === "INPUT") {
