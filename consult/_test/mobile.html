@@ -12,4 +12,8 @@
 <body>
 <figure><figcaption>390px (아이폰 기준)</figcaption><div class="frame"><iframe id="f390" src="../" title="390 미리보기"></iframe></div></figure>
 <figure><figcaption>320px (최소 폭 점검)</figcaption><div class="frame small"><iframe id="f320" src="../" title="320 미리보기"></iframe></div></figure>
+<script>
+ (function(){var src=new URLSearchParams(location.search).get('src');
+  if(src){document.getElementById('f390').src=src;document.getElementById('f320').src=src;}})();
+</script>
 </body></html>
